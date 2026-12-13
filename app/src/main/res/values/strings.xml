@@ -1,0 +1,27 @@
+<resources>
+    <string name="app_name">The Darling Filmhouse</string>
+    <string name="search_films_hint">Search films by title</string>
+    <string name="find_movie_match">Find your movie match!</string>
+    <string name="cinema_info">Cinema Info</string>
+    <string name="ticket_calculator">Ticket Calculator</string>
+    <string name="film_listings">Film Listings</string>
+    <string name="help">Help</string>
+    <string name="film_poster">Film poster</string>
+    <string name="ticket_price_calculator">Ticket Price Calculator</string>
+
+    <string-array name="film_categories">
+        <item>All</item>
+        <item>Action</item>
+        <item>Adventure</item>
+        <item>Drama</item>
+    </string-array>
+
+    <string-array name="screenings">
+        <item>12:00 pm</item>
+        <item>3:00 pm (Early Bird)</item>
+        <item>7:30 pm</item>
+    </string-array>
+    <string name="offer">Early Bird • %1$d%% off screenings from 2 to 5 pm</string>
+    <string name="prices">Adult £10  •  Student £8  •  Senior £8  •  Under 12 £6</string>
+    <string name="guide">Browse films\nSearch by part of a title, choose a genre or use both. Tap Find your movie match. Show All Films clears both filters. Tap a card for its age rating, running time and screenings.\n\nSave a favourite\nOn a film page, select Save to favourites. Use Show favourites in Film Listings to see your saved films. Tap the same button on a saved film to remove it.\n\nEstimate your visit\nPick a time and open the calculator. Use + and − to change quantities, then Calculate Price and View estimate. Edit tickets returns to your quantities. No seats are reserved.\n\nSpecial offer\nThe 3 pm screening automatically applies Early Bird. When opening the calculator from Home you can compare prices by ticking the offer yourself.\n\nCinema Info\nCheck contact details, access and policies. Enter a comment and star rating to save the latest feedback on this device only. You can clear it at any time.</string>
+</resources>

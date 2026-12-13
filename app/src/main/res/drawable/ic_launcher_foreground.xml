@@ -1,0 +1,7 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- A cinema ticket with a play symbol cut out of the centre. -->
+    <path android:fillColor="#FFE1AA" android:fillType="evenOdd"
+        android:pathData="M26,36 H82 V48 A6,6 0,0 0,82 60 V72 H26 V60 A6,6 0,0 0,26 48 Z M46,43 L64,54 L46,65 Z"/>
+</vector>

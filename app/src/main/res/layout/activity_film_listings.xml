@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/my_gradient_drawable"
+    tools:context=".activity_film_listings">
+
+    <!-- Putting the controls and cards together keeps them reachable in landscape. -->
+    <ScrollView
+        android:id="@+id/scrollFilms"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/bottomNavigationView"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <EditText
+                android:id="@+id/etSearch"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:background="#FFF4E8"
+                android:drawableStart="@android:drawable/ic_menu_search"
+                android:drawablePadding="8dp"
+                android:hint="@string/search_films_hint"
+                android:importantForAutofill="no"
+                android:inputType="text"
+                android:imeOptions="actionSearch"
+                android:padding="10dp"
+                android:textColor="#200A0D"
+                android:textColorHint="#65555A" />
+
+            <!-- The genres in strings.xml match the ones in the film array. -->
+            <Spinner
+                android:id="@+id/spinnerCategory"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="8dp"
+                android:background="#FFF4E8"
+                android:padding="10dp"
+                android:contentDescription="Choose genre"
+                android:entries="@array/film_categories" />
+
+            <Button
+                android:id="@+id/btnMovieMatcher"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/find_movie_match"
+                android:textColor="#FFFFFF"
+                android:backgroundTint="#851932" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnClearSearch"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:paddingHorizontal="4dp"
+                    android:backgroundTint="#F6E3DB"
+                    android:textColor="#421123"
+                    android:text="Show All Films" />
+
+                <Button
+                    android:id="@+id/btnFavourites"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:paddingHorizontal="4dp"
+                    android:layout_marginStart="6dp"
+                    android:backgroundTint="#F6E3DB"
+                    android:textColor="#421123"
+                    android:text="Show favourites" />
+            </LinearLayout>
+
+            <!-- Only this column is cleared when the search changes. -->
+            <LinearLayout
+                android:id="@+id/filmCards"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Bottom navigation bar (same as Home) -->
+    <LinearLayout
+        android:id="@+id/bottomNavigationView"
+        android:layout_width="0dp"
+        android:layout_height="64dp"
+        android:background="#5BFFFFFF"
+        android:orientation="horizontal"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <Button
+            android:id="@+id/navCinemaInfo"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:backgroundTint="#F6E3DB"
+            android:textColor="#421123"
+            android:paddingHorizontal="2dp"
+            android:text="@string/cinema_info"
+            android:textSize="13sp"
+            app:cornerRadius="0dp" />
+
+        <Button
+            android:id="@+id/navTicketCalculator"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:backgroundTint="#F6E3DB"
+            android:textColor="#421123"
+            android:paddingHorizontal="2dp"
+            android:text="@string/ticket_calculator"
+            android:textSize="13sp"
+            app:cornerRadius="0dp" />
+
+        <Button
+            android:id="@+id/navFilmListings"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:backgroundTint="#F6E3DB"
+            android:textColor="#421123"
+            android:paddingHorizontal="2dp"
+            android:text="@string/film_listings"
+            android:textSize="13sp"
+            app:cornerRadius="0dp" />
+
+        <Button
+            android:id="@+id/navHelp"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:backgroundTint="#F6E3DB"
+            android:textColor="#421123"
+            android:paddingHorizontal="2dp"
+            android:text="@string/help"
+            android:textSize="13sp"
+            app:cornerRadius="0dp" />
+
+
+    </LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

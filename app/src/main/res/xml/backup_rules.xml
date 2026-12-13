@@ -1,0 +1,4 @@
+<full-backup-content>
+    <!-- Keep comments on the device where they were entered. -->
+    <exclude domain="sharedpref" path="feedback.xml" />
+</full-backup-content>

@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/my_gradient_drawable"
+    tools:context=".activity_film_details">
+
+    <ScrollView
+        android:id="@+id/scrollDetails"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toTopOf="@id/bottomNavigationView"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Large poster image -->
+            <ImageView
+                android:id="@+id/ivFilmPoster"
+                android:layout_width="match_parent"
+                android:layout_height="360dp"
+                android:contentDescription="@string/film_poster"
+                android:scaleType="fitCenter" />
+
+            <!-- Title, genre, age rating badge, run time -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="16dp"
+                android:background="#66000000"
+                android:orientation="vertical"
+                android:padding="12dp">
+
+                <TextView
+                    android:id="@+id/tvDetailTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Film Title"
+                    android:textColor="@color/white"
+                    android:textSize="22sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/tvDetailGenre"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Genre"
+                        android:textColor="@color/white" />
+
+                    <TextView
+                        android:id="@+id/tvDetailAge"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:background="#FFF3D1"
+                        android:paddingStart="8dp"
+                        android:paddingTop="2dp"
+                        android:paddingEnd="8dp"
+                        android:paddingBottom="2dp"
+                        android:text="12A"
+                        android:textColor="@color/black"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvDetailRuntime"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:text="120 min"
+                        android:textColor="@color/white" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Description -->
+            <TextView
+                android:id="@+id/tvDetailDescription"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginEnd="16dp"
+                android:background="#66000000"
+                android:lineSpacingExtra="4dp"
+                android:padding="12dp"
+                android:text="Movie description goes here."
+                android:textColor="@color/white"
+                android:textSize="15sp" />
+
+            <!-- All films use the same price list. The screening controls the offer. -->
+            <Button
+                android:id="@+id/btnFavourite"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:backgroundTint="#F6E3DB"
+                android:textColor="#421123"
+                android:text="Save to favourites" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="12dp"
+                android:text="@string/prices"
+                android:textColor="#FFE1AA"
+                android:textSize="16sp" />
+
+            <TextView
+                android:id="@+id/tvFilmOffer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingHorizontal="12dp"
+                android:textColor="#FFFFFF" />
+
+            <TextView
+                android:id="@+id/tvChoose"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:padding="10dp"
+                android:text="Choose a screening"
+                android:textColor="#FFFFFF"
+                android:textSize="18sp" />
+
+            <Spinner
+                android:id="@+id/spTime"
+                android:contentDescription="Screening time"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:padding="10dp"
+                android:entries="@array/screenings"
+                android:background="#FFF3D1" />
+
+            <Button
+                android:id="@+id/btnDetailCalculatePrice"
+                android:layout_width="match_parent"
+                android:layout_height="59dp"
+                android:layout_marginStart="33dp"
+                android:layout_marginTop="16dp"
+                android:layout_marginEnd="33dp"
+                android:layout_marginBottom="16dp"
+                android:backgroundTint="#851932"
+                android:textColor="#FFFFFF"
+                android:text="Calculate Price" />
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Bottom navigation bar (same as Home) -->
+    <LinearLayout
+        android:id="@+id/bottomNavigationView"
+        android:layout_width="0dp"
+        android:layout_height="64dp"
+        android:background="#5BFFFFFF"
+        android:orientation="horizontal"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <Button
+            android:id="@+id/navCinemaInfo"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:backgroundTint="#F6E3DB"
+            android:textColor="#421123"
+            android:paddingHorizontal="2dp"
+            android:text="Cinema Info"
+            android:textSize="13sp"
+            app:cornerRadius="0dp" />
+
+        <Button
+            android:id="@+id/navTicketCalculator"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:backgroundTint="#F6E3DB"
+            android:textColor="#421123"
+            android:paddingHorizontal="2dp"
+            android:text="Ticket Calculator"
+            android:textSize="13sp"
+            app:cornerRadius="0dp" />
+
+        <Button
+            android:id="@+id/navFilmListings"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:backgroundTint="#F6E3DB"
+            android:textColor="#421123"
+            android:paddingHorizontal="2dp"
+            android:text="Film Listings"
+            android:textSize="13sp"
+            app:cornerRadius="0dp" />
+
+        <Button
+            android:id="@+id/navHelp"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:backgroundTint="#F6E3DB"
+            android:textColor="#421123"
+            android:paddingHorizontal="2dp"
+            android:text="Help"
+            android:textSize="13sp"
+            app:cornerRadius="0dp" />
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

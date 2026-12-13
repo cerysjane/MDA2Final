@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/my_gradient_drawable"
+    tools:context=".activity_cinema_info">
+
+    <ScrollView
+        android:id="@+id/scrollInfo"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toTopOf="@id/bottomNavigationView"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="16dp">
+
+            <!-- Venue banner photo -->
+            <ImageView
+                android:id="@+id/ivBanner"
+                android:layout_width="match_parent"
+                android:layout_height="180dp"
+                android:contentDescription="Cinema banner photo"
+                android:scaleType="centerCrop"
+                android:src="@drawable/cinema_logo_cropped" />
+
+            <!-- Opening hours underneath banner -->
+            <TextView
+                android:id="@+id/tvOpeningHours"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="#66000000"
+                android:gravity="center"
+                android:padding="12dp"
+                android:text="Opening hours: Mon-Sun 10:00am - 11:00pm"
+                android:textColor="@color/white" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp">
+
+                <Button
+                    android:id="@+id/btnContactLocation"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="52dp"
+                    android:layout_marginTop="8dp"
+                    android:backgroundTint="#CCFFFFFF"
+                    android:drawableStart="@android:drawable/arrow_down_float"
+                    android:gravity="start|center_vertical"
+                    android:text="Contact Details &amp; Location"
+                    android:textColor="@color/black" />
+
+                <TextView
+                    android:id="@+id/panelContactLocation"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="#66000000"
+                    android:lineSpacingExtra="4dp"
+                    android:padding="12dp"
+                    android:text="Demo contact details\nPhone: 028 0000 0000\nEmail: darlingFilmhouse@cinema.com\nAddress: 40 High Street, Bangor"
+                    android:textColor="@color/white"
+                    android:visibility="gone" />
+
+                <Button
+                    android:id="@+id/btnFacilities"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="52dp"
+                    android:layout_marginTop="8dp"
+                    android:backgroundTint="#CCFFFFFF"
+                    android:drawableStart="@android:drawable/arrow_down_float"
+                    android:gravity="start|center_vertical"
+                    android:text="Facilities &amp; Accessibility"
+                    android:textColor="@color/black" />
+
+                <TextView
+                    android:id="@+id/panelFacilities"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="#66000000"
+                    android:lineSpacingExtra="4dp"
+                    android:padding="12dp"
+                    android:text="Wheelchair accessible screens, car parking, refreshments."
+                    android:textColor="@color/white"
+                    android:visibility="gone" />
+
+                <Button
+                    android:id="@+id/btnPolicies"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="52dp"
+                    android:layout_marginTop="8dp"
+                    android:backgroundTint="#CCFFFFFF"
+                    android:drawableStart="@android:drawable/arrow_down_float"
+                    android:gravity="start|center_vertical"
+                    android:text="Cinema Terms &amp; Policies"
+                    android:textColor="@color/black" />
+
+                <TextView
+                    android:id="@+id/panelPolicies"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="#66000000"
+                    android:lineSpacingExtra="4dp"
+                    android:padding="12dp"
+                    android:text="Tickets and admission\nBuy tickets at the cinema. Estimates do not reserve seats. Check the time before paying. For 12A screenings, children under 12 must come with an adult.\n\nChanges and refunds\nContact the cinema if a screening is cancelled or rescheduled.\n\nDuring the film\nSilence phones, avoid disturbing other guests and do not record the screening.\n\nFeedback\nReviews are stored locally. Clear your review before leaving a shared device."
+                    android:textColor="@color/white"
+                    android:visibility="gone" />
+
+                <!-- Feedback form -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:text="Feedback • saved on this device only"
+                    android:textColor="@color/white"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+
+                <EditText
+                    android:id="@+id/etFeedback"
+                    android:layout_width="match_parent"
+                    android:layout_height="120dp"
+                    android:layout_marginTop="8dp"
+                    android:background="#CCFFFFFF"
+                    android:gravity="top|start"
+                    android:hint="Tell us your thoughts and suggestions"
+                    android:importantForAutofill="no"
+                    android:inputType="textMultiLine"
+                    android:padding="12dp"
+                    android:textColor="@color/black"
+                    android:textColorHint="#757575" />
+
+                <RatingBar
+                    android:id="@+id/ratingBar"
+                    android:contentDescription="Rate the cinema out of five"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="8dp"
+                    android:numStars="5"
+                    android:stepSize="1" />
+
+                <Button
+                    android:id="@+id/btnSubmitFeedback"
+                    android:layout_width="match_parent"
+                    android:layout_height="59dp"
+                    android:layout_marginTop="8dp"
+                    android:backgroundTint="#851932"
+                    android:textColor="#FFFFFF"
+                    android:text="Save feedback on this device" />
+                <Button
+                    android:id="@+id/btnClearFeedback"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="Clear saved feedback"
+                    android:textSize="16sp"
+                    android:textColor="#FFFFFF"
+                    android:backgroundTint="#851932" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Bottom navigation bar (same as Home) -->
+    <LinearLayout
+        android:id="@+id/bottomNavigationView"
+        android:layout_width="0dp"
+        android:layout_height="64dp"
+        android:background="#5BFFFFFF"
+        android:orientation="horizontal"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <Button
+            android:id="@+id/navCinemaInfo"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:backgroundTint="#F6E3DB"
+            android:textColor="#421123"
+            android:paddingHorizontal="2dp"
+            android:text="Cinema Info"
+            android:textSize="13sp"
+            app:cornerRadius="0dp" />
+
+        <Button
+            android:id="@+id/navTicketCalculator"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:backgroundTint="#F6E3DB"
+            android:textColor="#421123"
+            android:paddingHorizontal="2dp"
+            android:text="Ticket Calculator"
+            android:textSize="13sp"
+            app:cornerRadius="0dp" />
+
+        <Button
+            android:id="@+id/navFilmListings"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:backgroundTint="#F6E3DB"
+            android:textColor="#421123"
+            android:paddingHorizontal="2dp"
+            android:text="Film Listings"
+            android:textSize="13sp"
+            app:cornerRadius="0dp" />
+
+        <Button
+            android:id="@+id/navHelp"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:backgroundTint="#F6E3DB"
+            android:textColor="#421123"
+            android:paddingHorizontal="2dp"
+            android:text="Help"
+            android:textSize="13sp"
+            app:cornerRadius="0dp" />
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
